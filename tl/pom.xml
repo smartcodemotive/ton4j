@@ -5,7 +5,7 @@
     <parent>
         <artifactId>top</artifactId>
         <groupId>io.github.neodix42</groupId>
-        <version>0.4.6</version>
+        <version>0.4.7</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -47,7 +47,7 @@
         <dependency>
             <groupId>io.github.neodix42</groupId>
             <artifactId>cell</artifactId>
-            <version>0.4.6</version>
+            <version>0.4.7</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -76,4 +76,28 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
+  </build>
 </project>
